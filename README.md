@@ -2,7 +2,9 @@
 
 ## Executive summary
 
-I used a public dataset of 99,441 Brazilian marketplace orders to test early delivery triage, forecast daily demand, and analyze reviews and repeat purchase. I would start with a controlled delivery pilot. In the July 2018 replay, the carrier checkpoint flagged **74 eventual missed deadlines**, versus **54** for the original model, with **530 reviews** each.
+I used a public dataset of 99,441 Brazilian marketplace orders to test early delivery triage, forecast daily demand, and analyze reviews and repeat purchase. I would start with a controlled delivery pilot. In a historical replay of **July 2018**, the carrier checkpoint flagged **31 deliveries with a recorded late arrival**, compared with **23** for the historical route rule. Each policy reviewed **260 orders** under the same **5% daily limit**.
+
+The replay covers one month and measures which orders the policies flagged. A randomized pilot would measure how many delays the team can prevent and the incremental cost per delay prevented. [Try the simulator](https://marcosrampaso.github.io/projects/brazilian_ecommerce.html#delivery-impact) · [Queue results](results/delivery-workflow/queue.csv)
 
 - **Delivery quality.** Among rated orders, **64.2%** of late deliveries received 1–2 stars, compared with **9.5%** of deliveries that met their promise.
 - **Demand planning.** Mean absolute forecast error fell from **36.5 to 25.6 orders per day** compared with the previous-day baseline.
@@ -13,6 +15,8 @@ I used a public dataset of 99,441 Brazilian marketplace orders to test early del
 The extended workflow gives operations a second risk score at the first 8 a.m. scan at least 48 hours after approval. The order must still be undelivered and have at least 24 hours left before the deadline. I added hours remaining, whether the handoff was observed by the scan, and elapsed time since a confirmed handoff. The export has event timestamps and lacks ingestion timestamps or the historical time of cancellation. The replay uses the event timestamps and cannot reconstruct what cancellations a team would already have known about.
 
 I evaluated **5,451 eligible orders** in July 2018. Of those, **274** missed the deadline, including **146** with a recorded delivery after their promised date and before the September cutoff. Miss rates were **7.1%** without a confirmed handoff at the scan and **3.3%** with one. The original model kept its April training boundary. I updated the route rule and trained two new models using the same 76,556 historical checkpoint orders with deadlines elapsed before July. Both new models used the same gradient-boosting settings. Only one added the checkpoint features.
+
+### Additional comparison at the 10% daily limit
 
 | Policy | Average precision | Missed deadlines flagged | Recorded late arrivals flagged |
 | --- | ---: | ---: | ---: |
@@ -25,7 +29,7 @@ Each policy could fill up to 10% of eligible orders per day, for **530 reviews**
 
 ![Missed deadlines flagged in the July replay with the same review limit](results/delivery-workflow/checkpoint-queue.png)
 
-### Exploratory impact
+### Exploratory impact at 10% daily capacity
 
 I applied prevention rates of 10%, 25%, and 40% to the recorded late arrivals flagged by each queue. Excluding cases without a recorded arrival by the snapshot avoids assigning them the same probability of recovery. The prevention rates are scenarios. Olist's public data does not measure whether or how an operations team intervened.
 
@@ -37,7 +41,7 @@ I applied prevention rates of 10%, 25%, and 40% to the recorded late arrivals fl
 
 The table gives expected delays prevented in the July replay at 530 reviews. At 25% effectiveness, the checkpoint yields **4.0 additional delays prevented** versus the original model, or **2.25** versus the route rule. At that effectiveness, the full checkpoint queue would break even before model costs if the cost of reviewing one order stayed below **1.98%** of the value of preventing one late delivery. The full net-value calculation is `avoided delays × value per avoided delay − reviews × cost per review − model operating cost`. A randomized pilot could estimate the prevention rate and measure actual handling costs. [Scenario calculations](results/delivery-workflow/impact.csv)
 
-The 5% checkpoint queue flagged 31 recorded late arrivals with 260 reviews. The 10% original queue flagged 26 with 530 reviews. This gives the pilot a lower-capacity option to compare with the same review limit across both policies.
+The [simulator](https://marcosrampaso.github.io/projects/brazilian_ecommerce.html#delivery-impact) starts at the 5% daily limit and lets readers compare both policies under the same review capacity and prevention assumptions.
 
 ## Delivery risk at order approval
 
@@ -128,7 +132,7 @@ I ranked the opportunities by strength of evidence, operational reach, and how d
 
 | Priority | Action and evidence | Success metric |
 | ---: | --- | --- |
-| 1 | **Pilot earlier delivery triage.** Compare the checkpoint and route rule at equal review capacity. In the replay they flagged 74 and 55 missed deadlines, respectively, with 530 reviews each. [Queue results](results/delivery-workflow/queue.csv) | On-time delivery rate among eligible orders and review time per delay prevented. |
+| 1 | **Pilot earlier delivery triage.** Compare the checkpoint and route rule at equal review capacity. In the July 2018 replay they flagged 31 and 23 recorded late arrivals, respectively, with 260 reviews each. [Queue results](results/delivery-workflow/queue.csv) | On-time delivery rate among eligible orders and review time per delay prevented. |
 | 2 | **Investigate São Paulo → Rio de Janeiro.** Separate handoff and transit delays by seller and carrier. It recorded 1,117 late deliveries out of 7,143 single-seller deliveries. [Routes](results/marketplace/delivery_routes.csv) | Late delivery rate and 90th-percentile transit time on the route. |
 | 3 | **Test forecast-informed staffing.** Compare the forecast with actual team workload. Daily order volume error was about 30% lower than the previous-day baseline on 61 test days. [Forecast scores](results/marketplace/forecast_metrics.csv) | End-of-day backlog and overtime. |
 | 4 | **Investigate low ratings after on-time delivery.** Review complaints and returns for office furniture and audio, where 17.7% and 14.6% of rated, on-time, single-category orders received 1–2 stars. [Category ratings](results/marketplace/category_ratings.csv) | Low-rating share and return rate by category. |
@@ -151,7 +155,7 @@ python delivery_workflow.py --data-dir data/raw --output-dir results/delivery-wo
 
 The commands regenerate the charts, coverage and cohort tables, data-quality audit, model metrics, and marketplace aggregates. The [initial notebook](notebooks/01_exploratory_analysis.ipynb) records an earlier RFM exploration. The pipeline above replaces its recency-based label and corrects the customer and item aggregation.
 
-To redraw the portfolio cover, run `python logistics_cover.py --boundaries ../portfolio/assets/maps/south-america-basemap.geojson --output logistics-routes.png` with the portfolio checkout as a sibling directory. It reads the aggregate interstate routes from `results/marketplace/delivery_routes.csv` and draws schematic connections on [IBGE state boundaries](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html).
+To redraw the Olist route map, run `python logistics_cover.py --boundaries ../portfolio/assets/maps/south-america-basemap.geojson --output logistics-routes.png` with the portfolio checkout as a sibling directory. It reads the aggregate interstate routes from `results/marketplace/delivery_routes.csv` and draws schematic connections on [IBGE state boundaries](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html).
 
 After regenerating the analysis outputs, run `python export_portfolio_data.py --output ../portfolio/assets/olist-data.js` to update the portfolio charts and simulator. The script exports only aggregate results and lets the case run from a local file.
 
