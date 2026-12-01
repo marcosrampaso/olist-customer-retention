@@ -1,0 +1,77 @@
+{
+  "scope": {
+    "first_purchase_start_inclusive": "2017-02-01 00:00:00",
+    "snapshot_exclusive": "2018-09-01 00:00:00",
+    "test_start_inclusive": "2018-03-01 00:00:00",
+    "target_days": 90,
+    "fulfillment_days": 45
+  },
+  "quality": {
+    "source_rows": {
+      "orders": 99441,
+      "customers": 99441,
+      "items": 112650,
+      "products": 32951
+    },
+    "order_status_counts": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    },
+    "purchase_timestamp_range": [
+      "2016-09-04 21:15:19",
+      "2018-10-17 17:30:18"
+    ],
+    "raw_delivery_timestamp_range": [
+      "2016-10-11 13:46:32",
+      "2018-10-17 13:22:46"
+    ],
+    "unique_customers": 96096,
+    "customers_with_multiple_recorded_orders": 2997,
+    "delivered_status_missing_timestamp": 8,
+    "delivered_status_timestamp_before_purchase": 0,
+    "valid_deliveries_over_fulfillment_limit": 1092,
+    "first_order_valid_delivered_in_scope": 92210,
+    "excluded_already_reordered_at_delivery": 1065,
+    "scoring_population_before_followup_filter": 91145,
+    "mature_90d_customers_with_any_new_order": 675,
+    "mature_90d_customers_with_qualifying_new_order": 655,
+    "mature_90d_customers_reclassified_with_any_status_target": 20,
+    "item_rows_without_product_lookup": 0,
+    "scoring_orders_missing_items": 0,
+    "scoring_orders_missing_main_category": 1290,
+    "scoring_orders_missing_estimated_delivery": 0,
+    "source_sha256": {
+      "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+    }
+  },
+  "evaluation": {
+    "train": {
+      "customers": 24747,
+      "repeat_customers": 291,
+      "rate": 0.011759001091041337,
+      "first_score_at": "2017-02-06 09:17:50",
+      "last_score_at": "2017-10-16 23:59:52",
+      "last_label_ready_at": "2018-02-28 23:59:52"
+    },
+    "holdout": {
+      "customers": 11188,
+      "repeat_customers": 103,
+      "rate": 0.009206292456203075,
+      "first_score_at": "2018-03-01 00:09:18",
+      "last_score_at": "2018-04-18 23:52:43",
+      "last_label_ready_at": "2018-08-31 23:52:43"
+    },
+    "rows_omitted_for_label_maturation": 25500,
+    "bootstrap_resamples": 400,
+    "random_seed": 42
+  }
+}

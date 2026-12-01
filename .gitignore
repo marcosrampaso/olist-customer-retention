@@ -208,3 +208,10 @@ __marimo__/
 
 # Csv
 *.csv
+
+# Local dataset and aggregate results
+/data/
+!/results/*.csv
+!/results/marketplace/*.csv
+!/results/delivery-risk/*.csv
+!/results/delivery-workflow/*.csv

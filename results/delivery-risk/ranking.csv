@@ -1,0 +1,5 @@
+model,average_precision
+Random ranking,0.05818200010005503
+Route and lead time,0.158463918882148
+Logistic regression,0.16151505427148996
+Gradient boosting,0.1800296925240755

@@ -1,0 +1,25 @@
+{
+  "training_orders": 60149,
+  "training_misses": 6213,
+  "training_promises_end_exclusive": "2018-04-01",
+  "training_orders_with_unresolved_deadlines_excluded": 5228,
+  "test_approval_start": "2018-04-01",
+  "test_approval_end_exclusive": "2018-07-01",
+  "test_deadline_end_exclusive": "2018-09-01",
+  "test_days": 88,
+  "test_orders": 19989,
+  "test_misses": 1163,
+  "test_no_delivery_record_by_snapshot": 336,
+  "difference_in_misses_caught_vs_route_95pct_daily_bootstrap": {
+    "Logistic regression": [
+      -32.0,
+      20.0
+    ],
+    "Gradient boosting": [
+      -9.0,
+      37.0
+    ]
+  },
+  "contradictory_delivery_rows_excluded": 32,
+  "test_deadlines_after_snapshot_excluded": 1
+}

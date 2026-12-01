@@ -1,0 +1,43 @@
+{
+  "training_orders": 76556,
+  "original_training_orders": 60149,
+  "snapshot_exclusive": "2018-09-01",
+  "holdout_start": "2018-07-01",
+  "holdout_end_exclusive": "2018-08-01",
+  "excluded_immature_test_deadlines": 33,
+  "test_orders": 5451,
+  "test_misses": 274,
+  "test_late_deliveries": 146,
+  "test_approval_to_scan_hours_median": 63.40777777777778,
+  "test_median_hours_to_deadline": 448.0,
+  "handoff_at_scan": {
+    "unconfirmed": {
+      "orders": 2454,
+      "misses": 174
+    },
+    "confirmed": {
+      "orders": 2997,
+      "misses": 100
+    }
+  },
+  "average_precision": {
+    "Historical route rule": 0.15117249732323776,
+    "Original approval model": 0.12409146144102434,
+    "Updated approval features": 0.16601472507702542,
+    "Carrier checkpoint model": 0.18685174677166488
+  },
+  "late_flags_gain_at_10pct_95pct_week_block_interval": {
+    "Historical route rule": [
+      -1.0249999999999986,
+      22.0
+    ],
+    "Original approval model": [
+      -3.0,
+      40.0
+    ],
+    "Updated approval features": [
+      -5.0,
+      21.0
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "policy":"Historical route rule",
+    "capacity":0.05,
+    "reviewed":260,
+    "misses_flagged":43,
+    "late_deliveries_flagged":23
+  },
+  {
+    "policy":"Historical route rule",
+    "capacity":0.1,
+    "reviewed":530,
+    "misses_flagged":55,
+    "late_deliveries_flagged":33
+  },
+  {
+    "policy":"Historical route rule",
+    "capacity":0.2,
+    "reviewed":1078,
+    "misses_flagged":87,
+    "late_deliveries_flagged":50
+  },
+  {
+    "policy":"Original approval model",
+    "capacity":0.05,
+    "reviewed":260,
+    "misses_flagged":35,
+    "late_deliveries_flagged":17
+  },
+  {
+    "policy":"Original approval model",
+    "capacity":0.1,
+    "reviewed":530,
+    "misses_flagged":54,
+    "late_deliveries_flagged":26
+  },
+  {
+    "policy":"Original approval model",
+    "capacity":0.2,
+    "reviewed":1078,
+    "misses_flagged":78,
+    "late_deliveries_flagged":37
+  },
+  {
+    "policy":"Carrier checkpoint model",
+    "capacity":0.05,
+    "reviewed":260,
+    "misses_flagged":52,
+    "late_deliveries_flagged":31
+  },
+  {
+    "policy":"Carrier checkpoint model",
+    "capacity":0.1,
+    "reviewed":530,
+    "misses_flagged":74,
+    "late_deliveries_flagged":42
+  },
+  {
+    "policy":"Carrier checkpoint model",
+    "capacity":0.2,
+    "reviewed":1078,
+    "misses_flagged":110,
+    "late_deliveries_flagged":68
+  }
+]

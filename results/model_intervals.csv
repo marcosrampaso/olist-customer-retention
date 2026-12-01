@@ -1,0 +1,10 @@
+model,metric,ci_low,ci_high
+Segment rate,average_precision,0.008189782937152956,0.014667105081982745
+Segment rate,lift_at_10pct,0.8085462260607609,2.189933971874378
+Segment rate,ap_difference_vs_segment,0.0,0.0
+Logistic regression,average_precision,0.008805927656037108,0.016722903037440357
+Logistic regression,lift_at_10pct,0.9013000823845861,2.200215534993547
+Logistic regression,ap_difference_vs_segment,-0.0017524610081479657,0.005194948854580886
+Gradient boosting,average_precision,0.007592141336967785,0.015209901437534059
+Gradient boosting,lift_at_10pct,0.21987772086356513,1.102828908587855
+Gradient boosting,ap_difference_vs_segment,-0.003923356477199129,0.0037657614457985403
