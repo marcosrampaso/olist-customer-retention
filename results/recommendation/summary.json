@@ -1,0 +1,32 @@
+{
+  "scope": {
+    "horizon_days": 90,
+    "fulfillment_days": 45,
+    "holdout_start": "2018-03-01 00:00:00",
+    "snapshot_exclusive": "2018-09-01 00:00:00",
+    "first_test_score_at": "2018-03-01 00:09:18",
+    "last_test_score_at": "2018-04-18 23:52:43",
+    "last_training_label_ready_at": "2018-02-28 22:44:21",
+    "top_k": 5,
+    "paired_buyer_bootstrap_samples": 2000,
+    "source_sha256": {
+      "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+    }
+  },
+  "unique_observed_buyers": 96096,
+  "buyers_with_more_than_one_recorded_order": 2997,
+  "training_buyers_with_next_category": 287,
+  "test_buyers": 11188,
+  "test_qualifying_repeat_buyers": 103,
+  "test_buyers_with_next_category": 103,
+  "category_candidates_known_before_holdout": 72,
+  "historical_sku_candidates_known_before_holdout": 19693,
+  "test_buyers_with_any_next_category_in_candidates": 103,
+  "test_buyers_buying_first_main_category_again": 54,
+  "test_repeat_buyers_with_both_sku_baskets": 103,
+  "test_repeat_buyers_buying_a_previous_sku": 23,
+  "test_repeat_buyers_with_any_next_sku_in_historical_candidates": 55
+}

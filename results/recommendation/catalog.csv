@@ -1,0 +1,73 @@
+product_category_name,label,recent_orders,historical_products
+cama_mesa_banho,Bedding and bath,1932,1871
+beleza_saude,Health and beauty,1595,1271
+esporte_lazer,Sports and leisure,1547,1882
+informatica_acessorios,Computers and accessories,1363,1070
+moveis_decoracao,Furniture and decor,1243,1758
+relogios_presentes,Watches and gifts,985,813
+telefonia,Phones and accessories,939,781
+brinquedos,Toys,913,927
+utilidades_domesticas,Household goods,878,1160
+ferramentas_jardim,Garden tools,842,444
+automotivo,Automotive,749,932
+eletronicos,Electronics,740,299
+papelaria,Stationery,721,487
+cool_stuff,Gadgets and novelty items,716,617
+perfumaria,Fragrance,703,522
+bebes,Baby products,501,463
+fashion_bolsas_e_acessorios,Bags and fashion accessories,387,624
+pet_shop,Pet supplies,231,413
+consoles_games,Consoles and games,222,215
+malas_acessorios,Luggage and accessories,216,213
+moveis_escritorio,Office furniture,190,204
+instrumentos_musicais,Musical instruments,130,175
+construcao_ferramentas_construcao,Construction tools,115,129
+livros_interesse_geral,General-interest books,115,112
+eletroportateis,Small appliances,109,138
+bebidas,Drinks,92,33
+eletrodomesticos,Home appliances,87,143
+casa_construcao,Home construction,86,86
+casa_conforto,Home comfort,74,94
+audio,Audio,71,49
+moveis_sala,Living room furniture,65,83
+moveis_cozinha_area_de_servico_jantar_e_jardim,"Kitchen, dining and outdoor furniture",58,55
+alimentos_bebidas,Food and drinks,48,57
+industria_comercio_e_negocios,Business and industrial supplies,45,37
+agro_industria_e_comercio,Agricultural and industrial supplies,43,33
+alimentos,Food,42,31
+construcao_ferramentas_jardim,Garden and landscaping tools,41,55
+eletrodomesticos_2,Home appliances (second group),41,50
+market_place,Marketplace services,39,86
+artigos_de_natal,Christmas supplies,38,41
+livros_tecnicos,Technical books,38,58
+climatizacao,Air conditioning,37,75
+fashion_calcados,Footwear,34,144
+fashion_underwear_e_moda_praia,Underwear and swimwear,32,46
+artes,Art,30,29
+pcs,Desktop computers,30,16
+construcao_ferramentas_seguranca,Safety equipment,24,36
+telefonia_fixa,Landline phones,24,76
+construcao_ferramentas_iluminacao,Construction lighting,19,10
+moveis_colchao_e_estofado,Mattresses and upholstery,19,9
+construcao_ferramentas_ferramentas,Hand tools,18,12
+tablets_impressao_imagem,"Tablets, printing and imaging",18,9
+sinalizacao_e_seguranca,Signage and safety,17,28
+fashion_roupa_masculina,Men's clothing,13,74
+flores,Flowers,13,9
+livros_importados,Imported books,12,15
+moveis_quarto,Bedroom furniture,8,24
+dvds_blu_ray,DVDs and Blu-ray,6,35
+fashion_roupa_feminina,Women's clothing,6,24
+artigos_de_festas,Party supplies,5,6
+cine_foto,Cameras and photography,3,3
+fashion_esporte,Sportswear,3,16
+portateis_casa_forno_e_cafe,Small kitchen appliances,3,5
+casa_conforto_2,Home comfort (second group),2,4
+fraldas_higiene,Diapers and hygiene,2,3
+la_cuisine,La cuisine,2,9
+musica,Music,2,8
+cds_dvds_musicais,Music CDs and DVDs,1,1
+artes_e_artesanato,Arts and crafts,0,2
+fashion_roupa_infanto_juvenil,Children's clothing,0,4
+pc_gamer,Gaming PCs,0,1
+seguros_e_servicos,Insurance and services,0,2

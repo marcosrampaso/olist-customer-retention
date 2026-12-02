@@ -111,6 +111,37 @@ Average precision is compared with the repeat rate in the holdout. Lift compares
 
 The results offer too little evidence to use the model for outreach. The comparison counts customers who returned in historical data, where the incremental effect and cost of a campaign are unknown. A team with consent and campaign exposure data could test an offer randomly and measure incremental repeat purchases and net value.
 
+## Retention and next-order recommendations
+
+The observed outcome is a qualifying repurchase within 90 days of delivery. The dataset follows orders from multiple marketplaces and does not expose account closures or the customer's purchases outside the snapshot. The wider cohort had 655 repeat buyers among 61,435 customers with enough follow-up. After a late first delivery, 30 of 4,342 customers bought again (0.69%), compared with 625 of 57,093 after on-time delivery (1.09%). The difference is descriptive and may also reflect product, region, or customer differences. [Cohort counts](results/recommendation/repeat_by_first_delivery.csv)
+
+The existing delivery-time models show limited value for deciding whom to contact. At the 10% shortlist limit, logistic regression identified 16 later repeat buyers, the segment rule 15, and gradient boosting 7, all in 1,118 slots. A propensity model estimates who is likely to return under historical conditions. An uplift model would require campaign exposure and outcomes, preferably from random assignment, to estimate who is more likely to return because of outreach. [Shortlist metrics](results/model_budget.csv) · [Paired intervals](results/model_intervals.csv)
+
+### Predicting categories in the next purchase
+
+I ranked all 72 categories with a recorded delivery before March 1, 2018. I trained the Random Forest on buyer–category pairs for 287 repeat buyers with known categories and outcomes that had fully matured before that date. It uses category, state, first-order value, freight, and delivery features available when the first order arrives. The targets are all known categories in the first qualifying repeat order. I scored buyers whose first order arrived from March 1 through April 18, with enough follow-up to verify the same repeat-purchase definition. Of 11,188 test buyers, 103 made a qualifying repeat purchase. All 103 had a known category in that next order.
+
+| Method | Buyers with a hit in the top 5 | Recall@5 | NDCG@5 |
+| --- | ---: | ---: | ---: |
+| Recent popularity | 44/103 (42.7%) | 0.417 | 0.252 |
+| First order’s main category, then popularity | **68/103 (66.0%)** | **0.655** | **0.590** |
+| Smoothed transitions between categories | 61/103 (59.2%) | 0.587 | 0.515 |
+| Random Forest ranker | **68/103 (66.0%)** | **0.655** | 0.585 |
+
+A hit measures whether at least one recommended category appeared in the next order. Recall measures the fraction of next-order categories surfaced, and NDCG gives more credit to relevant categories near the top. The simple rule and Random Forest tied on hits and recall. For Random Forest minus the simple rule, the paired 95% NDCG difference interval was −0.039 to +0.028. The first order’s main category reappeared in 54 of the 103 next orders. Only 23 buyers bought any SKU from their first order again. Even with 19,693 known SKUs before the cutoff, just 55 buyers purchased at least one SKU from that frozen list. Historical sales are a proxy for a catalog and cannot establish what was in stock or visible on the day. [Ranking metrics and paired intervals](results/recommendation/ranking.csv) · [Scope and dataset hashes](results/recommendation/summary.json)
+
+The benchmark is conditional on the buyer coming back. The public dataset lacks exposure logs, clicks, campaign assignments, and live stock. The top-5 results estimate agreement with later purchases. They do not estimate incremental sales. [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · [Temporal evaluation](https://arxiv.org/abs/2010.11060)
+
+### What to pilot
+
+1. **Recover the first delivery experience.** Among customers with late first orders, randomly assign proactive communication and recovery support versus the existing support flow. Compare incremental 90-day repurchase, support contacts, and contribution margin after costs.
+2. **Test category recommendations.** Compare the same-category ranking with a popular-category list and a group without recommendations. Hold message timing and eligibility constant. Fill categories with in-stock products where the channel supports it. Track views, clicks, conversion, 90-day repurchase, and incremental margin.
+3. **Expand the model after collecting interaction data.** With product impressions, clicks, and significantly more interactions per customer, compare item similarity or implicit-feedback matrix factorization for retrieving candidates, and compare tree-based rankers on the same candidate list. [Implicit-feedback factorization](https://doi.org/10.1109/ICDM.2008.22)
+
+Reproduce the offline benchmark with `python recommendation.py --data-dir data/raw`. It writes aggregated outputs under `results/recommendation/`. The [category catalog](results/recommendation/catalog.csv) counts distinct historical products and deliveries in the 90 days before the test cutoff. The browser demo runs the same category-first rule and can show the popularity-only ranking for comparison.
+
+To regenerate the browser asset with the portfolio as a sibling checkout, add `--portfolio-output ../portfolio/assets/data/olist-category-catalog.js`. The output contains category labels and aggregate counts.
+
 ## Six marketplace questions
 
 I also analyzed 82,941 delivered orders placed from February 2017 through June 2018, using deliveries and review answers recorded before September 2018. The analysis aggregates the item table to one row per order and counts distinct sellers. When multiple reviews appear for an order, it keeps the most recent answer before the snapshot cutoff. The sales forecast uses a separate window and includes every order placed, regardless of its eventual status. [Data hashes and evaluation counts](results/marketplace/marketplace_summary.json)
